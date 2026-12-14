@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제주시농협 설문</title>
+<style>
+  :root{--accent:#006633;--bg:#f4f7f5;--fg:#1f2a24;--muted:#687a70}
+  @media(prefers-color-scheme:dark){:root{--accent:#53b980;--bg:#0f1511;--fg:#e8efe9;--muted:#97a69d}}
+  html,body{height:100%} body{margin:0;background:var(--bg);color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    display:grid;place-items:center;text-align:center;padding:24px}
+  .dot{width:46px;height:46px;border-radius:12px;background:var(--accent);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:22px;margin:0 auto 16px}
+  .spin{width:26px;height:26px;border:3px solid rgba(128,128,128,.25);border-top-color:var(--accent);
+    border-radius:50%;margin:18px auto 0;animation:s .8s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  a{color:var(--accent);font-weight:700} p{color:var(--muted);font-size:14px;line-height:1.6}
+</style></head>
+<body>
+<div>
+  <div class="dot">N</div>
+  <div id="msg"><p>설문 페이지로 이동하고 있습니다…</p><div class="spin"></div></div>
+</div>
+<script>
+  // ▼▼ 배포한 Apps Script 웹앱 주소(/exec)를 여기에 붙여넣으세요 ▼▼
+  var EXEC_URL = 'https://script.google.com/macros/s/여기에_배포주소/exec';
+
+  var id = new URLSearchParams(location.search).get('id');
+  if (!id) {
+    document.getElementById('msg').innerHTML = '<p>설문 주소가 올바르지 않습니다.<br>받으신 링크를 다시 확인해 주세요.</p>';
+  } else {
+    var target = EXEC_URL + '?id=' + encodeURIComponent(id);
+    document.getElementById('msg').innerHTML += '<p style="margin-top:14px">이동되지 않으면 <a href="'+target+'">여기를 눌러주세요</a>.</p>';
+    location.replace(target);
+  }
+</script>
+</body></html>
