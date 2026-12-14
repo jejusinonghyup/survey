@@ -8,8 +8,8 @@
   html,body{height:100%} body{margin:0;background:var(--bg);color:var(--fg);
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
     display:grid;place-items:center;text-align:center;padding:24px}
-  .dot{width:46px;height:46px;border-radius:12px;background:var(--accent);color:#fff;
-    display:grid;place-items:center;font-weight:800;font-size:22px;margin:0 auto 16px}
+  .logo{height:52px;width:auto;max-width:220px;margin:0 auto 18px;display:block}
+  .brand-fallback{font-size:20px;font-weight:800;color:var(--accent);margin-bottom:18px;letter-spacing:-.01em}
   .spin{width:26px;height:26px;border:3px solid rgba(128,128,128,.25);border-top-color:var(--accent);
     border-radius:50%;margin:18px auto 0;animation:s .8s linear infinite}
   @keyframes s{to{transform:rotate(360deg)}}
@@ -17,7 +17,11 @@
 </style></head>
 <body>
 <div>
-  <div class="dot">N</div>
+  <!-- 제주시농협 공식 CI 이미지를 같은 폴더에 logo.png 로 넣으세요. 없으면 아래 텍스트가 대신 표시됩니다. -->
+  <img class="logo" src="logo.png" alt="제주시농협"
+       onerror="this.style.display='none';document.getElementById('brandFallback').style.display='block'">
+  <div id="brandFallback" class="brand-fallback" style="display:none">제주시농협</div>
+
   <div id="msg"><p>설문 페이지로 이동하고 있습니다…</p><div class="spin"></div></div>
 </div>
 <script>
